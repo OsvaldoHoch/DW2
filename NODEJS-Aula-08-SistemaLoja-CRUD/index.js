@@ -8,6 +8,9 @@ const app = express()
 app.set('view engine', 'ejs')
 // Define o uso da pasta "public" para uso de arquivos estáticos
 app.use(express.static('public'))
+// Configurnado Express para permitir dados através de formulários
+app.use(express.urlencoded({extend: false}));
+
 
 // REALIZNADO A CONEXÃO COM O BANCO DE DADOS =====================================================================================
 connection.authenticate().then(() => {
@@ -19,6 +22,18 @@ connection.authenticate().then(() => {
 import ClienteController from "./controllers/ClienteController.js";
 import PedidoController from "./controllers/PedidoController.js";
 import ProdutoController from "./controllers/ProdutoController.js";
+
+// Importando models
+import Cliente from "./models/Cliente.js";
+import Pedido from "./models/Pedido.js";
+
+// CRIA BANCO DE DADOS
+const DB_NAME = "loja";
+connection.query(`CREATE DATABASE IF NOT EXISTS ${DB_NAME};`).then(() => {
+  console.log(`O banco de dados ${DB_NAME} está criado!`);
+}).catch((error) => {
+  console.log(`Ocorreu um erro ao criar o banco de dados. ERRO: ${error}`);
+})
 
 // ROTA PRINCIPAL ================================================================================================================
 app.get("/", function (req, res) {
