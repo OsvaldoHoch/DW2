@@ -27,6 +27,19 @@
                     <li><a href="/login">Login</a></li>
                     <li><a href="/cadastro">Cadastro</a></li>
                 </ul>
+                <!-- BOTÃO DE ENTRAR E SAIR (LOGIN/LOGOUT) -->
+                 <span style="margin-left: auto;">
+                    <ul class="navbar-nav p-4">
+                        <li class="nav-item">
+                            <% if (typeof loggedOut === "undefined") { %>
+                                <a href="/logout" class="nav-link">Fazer Logout</a>
+                            <% } else { %>
+                                <a href="/login" class="nav-link">Fazer Login</a>
+                            <% } %> 
+                        </li>
+                    </ul> 
+
+                </span>
             </div>
         </div>
     </div>

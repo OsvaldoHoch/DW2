@@ -1,11 +1,12 @@
 import express from 'express';
 import Cliente from '../models/Cliente.js';
+import Auth from "../middlewares/Auth.js"
 import { where } from 'sequelize';
 
 const route = express.Router();
 
 // ROTA CLIENTES
-route.get("/clientes",function(req,res){
+route.get("/clientes", Auth, (req,res) => {
     // Selecionando todos os clientes do Banco de Dados
     Cliente.findAll().then((clientes) => {
         res.render("clientes", {
@@ -15,10 +16,10 @@ route.get("/clientes",function(req,res){
     }).catch((error) => {
         console.log(`Ocorreu um erro ao listar os clientes: ${error}`);
     });
-})
+});
 
 // Rota de cadastro de Clientes
-route.post("/clientes/cadastrar", (req, res) => {
+route.post("/clientes/cadastrar", Auth, (req, res) => {
     // Capturando os dados vindo do formulário e gravando nas variáveis
     const nome = req.body.nome;
     const cpf = req.body.cpf;

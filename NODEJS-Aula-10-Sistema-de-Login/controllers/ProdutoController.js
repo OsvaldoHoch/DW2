@@ -1,12 +1,13 @@
 import express from 'express';
 import Produto from '../models/Produto.js';
+import Auth from "../middlewares/Auth.js";
 import { where } from 'sequelize';
 
 const route = express.Router();
 
 
 // ROTA PRODUTOS
-route.get("/produtos",function(req,res){
+route.get("/produtos", Auth, (req,res) =>{
     Produto.findAll().then((produtos) => {
         res.render("produtos", {
             produtos: produtos

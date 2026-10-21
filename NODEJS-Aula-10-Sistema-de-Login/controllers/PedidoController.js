@@ -1,5 +1,6 @@
 import express from 'express';
 import Pedido from '../models/Pedido.js';
+import Auth from "../middlewares/Auth.js";
 import { where } from 'sequelize';
 // Importando o Model de Cliente
 import Cliente from '../models/Cliente.js';
@@ -7,7 +8,7 @@ import Cliente from '../models/Cliente.js';
 const route = express.Router();
 
 // ROTA PEDIDOS
-route.get("/pedidos",function(req,res){
+route.get("/pedidos", Auth, (req,res) =>{
     // Listando todos os pedidos
     Promise.all([
         Pedido.findAll({

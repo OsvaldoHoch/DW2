@@ -2,11 +2,14 @@
 import express from "express";
 import bcrypt from "bcrypt";
 import Usuario from "../models/Usuario.js";
+import Auth from "../middlewares/Auth.js";
 const router = express.Router();
 
 //ROTA LOGIN
 router.get("/login", (req, res) => {
-    res.render("login");
+    res.render("login", {
+        loggedOut: true,
+    });
 });
 
 // Rota Cadastro
@@ -14,15 +17,21 @@ router.get("/cadastro", (req, res) => {
     res.render("cadastro");
 });
 
+// Rota Logout
+router.get("/logout", (req, res) => {
+    req.session.user = undefined; // Limpa a sessão
+    res.redirect("/");
+})
+
 // Rota de Cadastrar novo usuario
 router.post("/cadastro/novo", (req, res) => {
     // Coletar os dados do formulário
     const email = req.body.email;
-    const password = req.body.email;
+    const password = req.body.password;
     // Verificando se o usuário já existe
-    Usuario.findOne({ where: { email: email } }).then(Usuario => {
+    Usuario.findOne({ where: { email: email } }).then((usuario) => {
         // Usuario não encontrado
-        if (Usuario == undefined) {
+        if (usuario == undefined) {
             // Cadastra o usuario
             // Gerando hash de senha
             const salt = bcrypt.genSaltSync(10);
@@ -55,6 +64,10 @@ router.post("/autenticar", (req, res) => {
             const senhaCorreta = bcrypt.compareSync(password, Usuario.password);
             // Se a senha for válida
             if (senhaCorreta) {
+                req.session.user = {
+                    id: Usuario.id,
+                    email: Usuario.email,
+                };
                 res.redirect("/");
             } else {
                 res.send(`Senha inválida <br>

@@ -3,8 +3,16 @@
 import express from 'express';
 // Importando o arquivo de conexão do Sequelize
 import connection from './config/sequelize-config.js';
+import session from "express-session";
 // Iniciando o Express 
 const app = express();
+
+app.use(session({
+    secret: "segredoloja",
+    cookie:{maxAge: 3600000},
+    seveUninitialized: false,
+    resave: false,
+}));
 
 // configuração do Express
 app.use(express.urlencoded({ extended: true }));
